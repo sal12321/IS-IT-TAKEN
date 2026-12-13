@@ -11,7 +11,6 @@ import java.util.Map;
 
 @Slf4j
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
 
 @RequestMapping("/api/names")
 
@@ -19,17 +18,6 @@ public class NameAvailabilityController {
     @Autowired
     private NameAvailabilityService service;
 
-
-    @GetMapping("/check")
-    public boolean check(@RequestParam String name){
-
-        log.info("request received at /check");
-
-        return service.name_available(name);
-
-
-
-    }
 
     @PostMapping("/check")
     public ResponseEntity<?> register(@RequestParam String name){
